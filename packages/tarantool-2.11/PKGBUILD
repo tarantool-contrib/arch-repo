@@ -9,7 +9,7 @@
 _series=2.11
 pkgname=tarantool-$_series
 pkgver=2.11.11
-pkgrel=1
+pkgrel=2
 pkgdesc="In-memory computing platform: a database and a Lua application server ($_series series)"
 arch=(x86_64)
 url=https://www.tarantool.io
@@ -24,7 +24,10 @@ makedepends=(cmake git ninja systemd)
 provides=("tarantool=$pkgver")
 conflicts=(tarantool)
 backup=(etc/default/tarantool etc/tarantool/instances.available/example.lua)
-options=(!debug !lto)
+# makepkg's own strip, STRIP_BINARIES=--strip-all by default, takes the
+# symbol table too; package() strips the debugging information only, so
+# the symbols stay whatever makepkg.conf says (see package()).
+options=(!debug !lto !strip)
 source=("https://download.tarantool.org/tarantool/src/tarantool-$pkgver.tar.gz"
         tarantool.sysusers
         tarantool.tmpfiles)
@@ -92,4 +95,14 @@ package() {
   install -Dm644 "$srcdir/tarantool.tmpfiles" "$pkgdir/usr/lib/tmpfiles.d/tarantool.conf"
 
   install -Dm644 "tarantool-$pkgver/LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname"
+
+  # Only the debugging information goes: the symbol table, .symtab, stays.
+  # Modules that call functions Tarantool does not export (std.unsafe of
+  # tarantool-stdlib) find them there: under 1 MB of the binary.
+  local file
+  find "$pkgdir" -type f -print0 | while IFS= read -r -d '' file; do
+    if readelf -h "$file" > /dev/null 2>&1; then
+      strip --strip-debug "$file"
+    fi
+  done
 }

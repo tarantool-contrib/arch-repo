@@ -5,7 +5,7 @@
 _series=3.6
 pkgname=tarantool-$_series
 pkgver=3.6.4
-pkgrel=1
+pkgrel=2
 pkgdesc="In-memory computing platform: a database and a Lua application server ($_series series)"
 arch=(x86_64)
 url=https://www.tarantool.io
@@ -19,7 +19,10 @@ depends=(gcc-libs glibc icu openssl-3 readline zlib
 makedepends=(cmake git ninja)
 provides=("tarantool=$pkgver")
 conflicts=(tarantool)
-options=(!debug !lto)
+# makepkg's own strip, STRIP_BINARIES=--strip-all by default, takes the
+# symbol table too; package() strips the debugging information only, so
+# the symbols stay whatever makepkg.conf says (see package()).
+options=(!debug !lto !strip)
 source=("https://download.tarantool.org/tarantool/src/tarantool-$pkgver.tar.gz")
 sha256sums=('0920ddf7fb779dacaab81e5f775a7afc6f65fc606e6a5cfc0cec6483431fccfc')
 
@@ -68,4 +71,14 @@ check() {
 package() {
   DESTDIR="$pkgdir" cmake --install build
   install -Dm644 "tarantool-$pkgver/LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname"
+
+  # Only the debugging information goes: the symbol table, .symtab, stays.
+  # Modules that call functions Tarantool does not export (std.unsafe of
+  # tarantool-stdlib) find them there: under 1 MB of the binary.
+  local file
+  find "$pkgdir" -type f -print0 | while IFS= read -r -d '' file; do
+    if readelf -h "$file" > /dev/null 2>&1; then
+      strip --strip-debug "$file"
+    fi
+  done
 }

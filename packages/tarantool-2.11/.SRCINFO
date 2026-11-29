@@ -1,7 +1,7 @@
 pkgbase = tarantool-2.11
 	pkgdesc = In-memory computing platform: a database and a Lua application server (2.11 series)
 	pkgver = 2.11.11
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.tarantool.io
 	arch = x86_64
 	license = BSD-2-Clause
@@ -25,6 +25,7 @@ pkgbase = tarantool-2.11
 	conflicts = tarantool
 	options = !debug
 	options = !lto
+	options = !strip
 	backup = etc/default/tarantool
 	backup = etc/tarantool/instances.available/example.lua
 	source = https://download.tarantool.org/tarantool/src/tarantool-2.11.11.tar.gz
