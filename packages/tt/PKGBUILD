@@ -3,10 +3,10 @@
 # go-openssl does not build with OpenSSL 4.
 
 pkgname=tt
-pkgver=2.15.2
+pkgver=2.16.0
 pkgrel=1
 # The commit of the tag v$pkgver, which tt version reports.
-_commit=bd6ade645e0a5f0a573cfdb1e37595b58058e909
+_commit=ce0620be5f700927b897f1e8b2e649f3227858b8
 pkgdesc='Command-line utility to manage Tarantool applications'
 arch=(x86_64)
 url=https://github.com/tarantool/tt
@@ -25,7 +25,7 @@ options=(!debug !lto)
 source=("https://github.com/tarantool/tt/releases/download/v$pkgver/tt-$pkgver-complete.tar.gz"
         tt.sysusers
         tt.tmpfiles)
-sha256sums=('8db35fb323fa84f3d83914ed2461e40604171c4793b496d6dfc804618e8d0fac'
+sha256sums=('3438d3c4d54ad960ca89b423a8aa18cd6db1248219f5b9d6d1113f4857e44f16'
             'a87575b2b3e3a0f1ee546528e702de893f3ae4323003bd42d93f649cd4a4e20f'
             '6763c8c5bd84d6f045936fb479d478b6fd5c4a355b511b3074c5e6318fbe66c9')
 
