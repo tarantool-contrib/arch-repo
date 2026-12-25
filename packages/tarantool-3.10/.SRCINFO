@@ -1,0 +1,30 @@
+pkgbase = tarantool-3.10
+	pkgdesc = In-memory computing platform: a database and a Lua application server (3.10 series)
+	pkgver = 3.10.0
+	pkgrel = 1
+	url = https://www.tarantool.io
+	arch = x86_64
+	license = BSD-2-Clause
+	makedepends = cmake
+	makedepends = git
+	makedepends = ninja
+	depends = gcc-libs
+	depends = glibc
+	depends = icu
+	depends = openssl-3
+	depends = readline
+	depends = zlib
+	depends = libcrypto.so
+	depends = libicui18n.so
+	depends = libicuuc.so
+	depends = libreadline.so
+	depends = libssl.so
+	depends = libz.so
+	provides = tarantool=3.10.0
+	conflicts = tarantool
+	options = !debug
+	options = !lto
+	source = https://download.tarantool.org/tarantool/src/tarantool-3.10.0.tar.gz
+	sha256sums = 64fd4dc2289f56cc9176d88495798d6c408b3dc657f107518cbc6d3b09331f2a
+
+pkgname = tarantool-3.10
