@@ -4,7 +4,7 @@
 
 _series=3.9
 pkgname=tarantool-$_series
-pkgver=3.9.0
+pkgver=3.9.1
 pkgrel=1
 pkgdesc="In-memory computing platform: a database and a Lua application server ($_series series)"
 arch=(x86_64)
@@ -21,7 +21,7 @@ provides=("tarantool=$pkgver")
 conflicts=(tarantool)
 options=(!debug !lto)
 source=("https://download.tarantool.org/tarantool/src/tarantool-$pkgver.tar.gz")
-sha256sums=('32d8ec8489b7f7bb2b22d89b801039334c53462046998aa019588ec8ee03419b')
+sha256sums=('e863fa2ebc572cd49adb550ebd65aa63ca5fe923cacfbdf0c528739c3790eda3')
 
 prepare() {
   # The prefix of OpenSSL 3. The bundled curl is given the parent of the
